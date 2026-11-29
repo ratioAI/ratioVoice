@@ -1,8 +1,16 @@
-numpy>=1.26
-scipy>=1.11
-soundfile>=0.12.1
-sounddevice>=0.4.6
-pyworld>=0.3.4
-pedalboard>=0.9
-PySide6-Essentials>=6.6
-setuptools
+# Feste Versionen, damit jede Installation dieselben Pakete bekommt.
+# Aufgelöst für Windows x64 mit Python 3.11 bis 3.13 (Stand 2026-11-29).
+numpy==2.4.6
+scipy==1.17.1
+soundfile==0.14.0
+sounddevice==0.5.6
+pyworld==0.3.5
+pedalboard==0.9.26
+PySide6-Essentials==6.12.0
+setuptools==84.2.1
+
+# Indirekte Abhängigkeiten der Pakete oben
+cffi==2.1.1
+pycparser==3.12
+shiboken6==6.12.0
+typing_extensions==4.16.0
