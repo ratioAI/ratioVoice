@@ -64,8 +64,10 @@ class RvcConverter:
         encoder = encoder_path()
         if encoder is None:
             raise AiUnavailable(f"Der ContentVec-Encoder ({ENCODER_NAMES[0]}) fehlt im Ordner\n{models_dir()}")
-        model = models_dir() / f"{model_name}.onnx"
-        if not model.exists():
+        folder = models_dir()
+        model = folder / f"{model_name}.onnx"
+        # Der Name stammt aus gespeicherten Presets, geladen wird nur direkt aus dem Modellordner.
+        if model.parent != folder or not model.exists():
             raise AiUnavailable(f"Stimmmodell nicht gefunden: {model}")
         self._encoder = _session(encoder)
         self._model = _session(model)

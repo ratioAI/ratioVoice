@@ -75,3 +75,18 @@ def test_rvc_pipeline_shapes(tmp_path, monkeypatch):
     out = converter.convert(long_take, transpose=3)
     assert out.shape == long_take.shape and out.dtype == np.float32
     assert np.isfinite(out).all() and np.abs(out).max() > 0
+
+
+def test_rvc_model_must_be_inside_models_dir(tmp_path, monkeypatch):
+    from ratiovoice.ai import rvc
+
+    models = tmp_path / "KI-Modelle"
+    models.mkdir()
+    monkeypatch.setattr(rvc, "models_dir", lambda: models)
+    _fake_encoder(models / rvc.ENCODER_NAMES[0])
+    _fake_voice(tmp_path / "Fremd.onnx")
+
+    # Der Modellname kommt aus gespeicherten Presets und darf nicht aus dem Modellordner hinausführen.
+    for name in ("../Fremd", str(tmp_path / "Fremd")):
+        with pytest.raises(rvc.AiUnavailable):
+            rvc.RvcConverter(name)
