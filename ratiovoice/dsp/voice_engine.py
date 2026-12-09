@@ -55,7 +55,7 @@ VOICE_PARAMS: tuple[Param, ...] = (
     Param("tune_key", "Grundton", choices=NOTE_NAMES),
 )
 
-# Parameter, die nur die Autotune-Details steuern und ohne ``tune`` wirkungslos sind.
+# Detail-Regler, die ohne ihren Hauptregler (``tremor`` bzw. ``tune``) wirkungslos sind.
 _PASSIVE_KEYS = {"tremor_rate", "tune_speed", "tune_scale", "tune_key"}
 
 
